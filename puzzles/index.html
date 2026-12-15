@@ -69,14 +69,22 @@
 </head>
 <body>
     <h1>puzzles</h1>
-    <h3 style="color:grey;"><em>click an image with text to copy the text<br>all codes are case-insensitive</em></h3>
+    <h3 style="color:grey;"><em>click an image with text to copy the text<br>codes with * are case-insensitive</em></h3>
     <h2>EASY</h2>
     <div id="easy" class="container">
         <!-- copy image text -->
         <!-- data-to-copy="test" onclick="imgClicked(this)" -->
         <div id="simple" class="grid-item">
-            <h2>directions</h2>
+            <h2>simple*</h2>
             <img src="images/simple.png" data-to-copy="easycode" onclick="imgClicked(this)">
+            <div>
+                <input type="text">
+                <button onclick="checkAnswer(this)">ENTER</button>
+            </div>
+        </div>
+        <div id="invisible" class="grid-item">
+            <h2>invisible*</h2>
+            <img src="images/invisible.png">
             <div>
                 <input type="text">
                 <button onclick="checkAnswer(this)">ENTER</button>
@@ -85,7 +93,18 @@
     </div>
     <h2>MEDIUM</h2>
     <div id="medium" class="container">
-        <!-- copy image text -->
+        <div id="a1z26cipher" class="grid-item">
+            <h2>A1Z26CIPHER*</h2>
+            <img src="images/a1z26cipher.png" data-to-copy="4 11 26 3 3 6 6 11 13 12 1 42 15" onclick="imgClicked(this)">
+            <div>
+                <input type="text">
+                <button onclick="checkAnswer(this)">ENTER</button>
+            </div>
+        </div>
+    </div>
+    <h2>HARD</h2>
+    <div id="hard" class="container">
+        <!-- to copy image text -->
         <!-- data-to-copy="test" onclick="imgClicked(this)" -->
         <div id="directions" class="grid-item">
             <h2>directions</h2>
@@ -131,6 +150,11 @@
 
             const answerHash = await sha256(answer)
 
+            button.textContent = "..."
+
+            await new Promise(r => setTimeout(r, 1000));
+
+            button.textContent = "ENTER"
             if (answerHash === answerHashes[puzzleId]) {
                 button.disabled = true
                 input.disabled = true
