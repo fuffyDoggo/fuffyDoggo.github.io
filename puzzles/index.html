@@ -165,12 +165,21 @@
             }
         }
 
-        async function sha256(input) {
+        async function superHash(input, salt, iterations) {
             const encoder = new TextEncoder
-            const buffer = encoder.encode(input);
-            const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+            let data = encoder.encode(input + salt)
+
+            console.time("hashing")
+            for (let i = 0; i < iterations; i++) {
+                data = await crypto.subtle.digest("SHA-256", data)
+            }
+            console.timeEnd("hashing")
+
+            const hash = Array.from(new Uint8Array(data))
+                .map(b => b.toString(16).padStart(2, "0"))
+                .join("")
+            
+            return hash
         }
 
         async function checkAnswer(button, lower) {
@@ -179,12 +188,12 @@
             let answer = input.value.trim()
             if (!answer) return
             if (lower) answer = answer.toLowerCase()
-
-            const answerHash = await sha256(answer)
-
+            
             button.textContent = "..."
 
-            await new Promise(r => setTimeout(r, 1000))
+            await new Promise(r => setTimeout(r, 500))
+
+            const answerHash = await superHash(answer, puzzleId, 250000)
 
             button.textContent = "ENTER"
             if (answerHash === answerHashes[puzzleId]) {
@@ -193,7 +202,7 @@
             }
         }
 
-        getHashes();
+        getHashes()
     </script>
 </body>
 </html>
