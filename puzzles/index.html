@@ -69,25 +69,25 @@
 </head>
 <body>
     <h1>puzzles</h1>
-    <h3 style="color:grey;"><em>click an image with text to copy the text<br>codes with * are case-insensitive</em></h3>
+<h3 style="color:grey;"><em>click an image with text to copy the text<br>codes with * are case-insensitive</em></h3>
+    <!-- to copy image text -->
+    <!-- data-to-copy="test" onclick="imgClicked(this, --case insensitive?--)" -->
     <h2>EASY</h2>
     <div id="easy" class="container">
-        <!-- copy image text -->
-        <!-- data-to-copy="test" onclick="imgClicked(this)" -->
         <div id="simple" class="grid-item">
             <h2>simple*</h2>
-            <img src="images/simple.png" data-to-copy="easycode" onclick="imgClicked(this)">
+            <img src="images/simple.png" data-to-copy="EASYCODE" onclick="imgClicked(this)">
             <div>
                 <input type="text">
-                <button onclick="checkAnswer(this)">ENTER</button>
+                <button onclick="checkAnswer(this, true)">ENTER</button>
             </div>
         </div>
         <div id="invisible" class="grid-item">
             <h2>invisible*</h2>
-            <img src="images/invisible.png">
+            <img src="images/invisible.png" data-to-copy="hello" onclick="imgClicked(this)">
             <div>
                 <input type="text">
-                <button onclick="checkAnswer(this)">ENTER</button>
+                <button onclick="checkAnswer(this, true)">ENTER</button>
             </div>
         </div>
     </div>
@@ -98,20 +98,34 @@
             <img src="images/a1z26cipher.png" data-to-copy="4 11 26 3 3 6 6 11 13 12 1 42 15" onclick="imgClicked(this)">
             <div>
                 <input type="text">
-                <button onclick="checkAnswer(this)">ENTER</button>
+                <button onclick="checkAnswer(this, true)">ENTER</button>
+            </div>
+        </div>
+        <div id="magic" class="grid-item">
+            <h2>magic*</h2>
+            <img src="images/magic.png" data-to-copy="6B 6F 6C 79&#10;49 57 41 44&#10;4E 45 53 1A&#10;4C 5A 49 50&#10;50 4D 4F 43 43 4D 4F 43&#10;43 57 53&#10;66 4C 61 43&#10;75 73 74 61 72 00 30 30&#10;D7 CD C6 9A&#10;52 61 72 21 1A 07 01 00" onclick="imgClicked(this)">
+            <div>
+                <input type="text">
+                <button onclick="checkAnswer(this, true)">ENTER</button>
+            </div>
+        </div>
+        <div id="multilingual" class="grid-item">
+            <h2>multilingual</h2>
+            <img src="images/multilingual.png">
+            <div>
+                <input type="text">
+                <button onclick="checkAnswer(this, false)">ENTER</button>
             </div>
         </div>
     </div>
     <h2>HARD</h2>
     <div id="hard" class="container">
-        <!-- to copy image text -->
-        <!-- data-to-copy="test" onclick="imgClicked(this)" -->
         <div id="directions" class="grid-item">
             <h2>directions</h2>
             <img src="images/directions.png">
             <div>
                 <input type="text">
-                <button onclick="checkAnswer(this)">ENTER</button>
+                <button onclick="checkAnswer(this, false)">ENTER</button>
             </div>
         </div>
     </div>
@@ -142,17 +156,18 @@
             return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
         }
 
-        async function checkAnswer(button) {
+        async function checkAnswer(button, lower) {
             const puzzleId = button.closest(".grid-item").id
             const input = button.parentElement.querySelector("input")
-            const answer = input.value.trim().toLowerCase();
-            if (!answer) return;
+            let answer = input.value.trim()
+            if (!answer) return
+            if (lower) answer = answer.toLowerCase()
 
             const answerHash = await sha256(answer)
 
             button.textContent = "..."
 
-            await new Promise(r => setTimeout(r, 1000));
+            await new Promise(r => setTimeout(r, 1000))
 
             button.textContent = "ENTER"
             if (answerHash === answerHashes[puzzleId]) {
