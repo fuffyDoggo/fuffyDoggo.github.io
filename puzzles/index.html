@@ -26,6 +26,7 @@
         }
 
         .grid-item img {
+            aspect-ratio: 1;
             width: 65%;
         }
 
@@ -85,6 +86,14 @@
         <div id="invisible" class="grid-item">
             <h2>invisible*</h2>
             <img src="images/invisible.png" data-to-copy="hello" onclick="imgClicked(this)">
+            <div>
+                <input type="text">
+                <button onclick="checkAnswer(this, true)">ENTER</button>
+            </div>
+        </div>
+        <div id="squish" class="grid-item">
+            <h2>squish*</h2>
+            <img src="images/squish.png">
             <div>
                 <input type="text">
                 <button onclick="checkAnswer(this, true)">ENTER</button>
