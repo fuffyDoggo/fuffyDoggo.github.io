@@ -1,208 +1,181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Puzzles</title>
     <style>
-        body {
-            font-family: 'Courier New', Courier, monospace;
-        }
+      body {
+        font-family: "Courier New", Courier, monospace;
+      }
 
-        .container {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-        }
+      .container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
 
-        .grid-item {
-            aspect-ratio: 1;
-            border: 2px solid black;
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 8px;
-        }
+      .grid-item {
+        aspect-ratio: 1;
+        border: 2px solid black;
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 8px;
+      }
 
-        .grid-item img {
-            aspect-ratio: 1;
-            width: 65%;
-        }
+      .grid-item img {
+        aspect-ratio: 1;
+        width: 65%;
+      }
 
-        .grid-item div {
-            display: flex;
-            flex-direction: column;
-            margin: auto;
-            align-items: center;
-            gap: 8px;
-        }
+      .grid-item div {
+        display: flex;
+        flex-direction: column;
+        margin: auto;
+        align-items: center;
+        gap: 8px;
+      }
 
-        .grid-item div * {
-            font-family: inherit;
-            font-size: 2rem;
-        }
+      .grid-item div * {
+        font-family: inherit;
+        font-size: 2rem;
+      }
 
-        button, input {
-            height: 48px;
-            font-weight: bold;
-            border-radius: 4px;
-            border: 2px solid black;
-        }
+      button,
+      input {
+        height: 48px;
+        font-weight: bold;
+        border-radius: 4px;
+        border: 2px solid black;
+      }
 
-        button {
-            transition: 0.125s;
-            background-color: lightgrey;
-            box-shadow: 0 -4px rgba(0, 0, 0, 0.25) inset;
-        }
+      button {
+        transition: 0.125s;
+        background-color: lightgrey;
+        box-shadow: 0 -4px rgba(0, 0, 0, 0.25) inset;
+      }
 
-        button:active:enabled {
-            transform: scaleY(0.9583) translateY(1px);
-            box-shadow: 0 -2px rgba(0, 0, 0, 0.25) inset;
-        }
+      button:active:enabled {
+        transform: scaleY(0.9583) translateY(1px);
+        box-shadow: 0 -2px rgba(0, 0, 0, 0.25) inset;
+      }
 
-        button:disabled {
-            color: #48b657;
-            box-shadow: 0 -4px #48b657 inset;
-            background-color: lightgreen;
-        }
+      button:disabled {
+        color: #48b657;
+        box-shadow: 0 -4px #48b657 inset;
+        background-color: lightgreen;
+      }
     </style>
-</head>
-<body>
+    <script src="puzzles.js" defer></script>
+  </head>
+  <body>
     <h1>puzzles</h1>
-<h3 style="color:grey;"><em>click an image with text to copy the text<br>codes with * are case-insensitive</em></h3>
+    <h3 style="color: grey">
+      <em
+        >click an image with text to copy the text<br />codes with * are
+        case-insensitive</em
+      >
+    </h3>
     <!-- to copy image text -->
     <!-- data-to-copy="test" onclick="imgClicked(this, --case insensitive?--)" -->
     <h2>EASY</h2>
     <div id="easy" class="container">
-        <div id="simple" class="grid-item">
-            <h2>simple*</h2>
-            <img src="images/simple.png" data-to-copy="EASYCODE" onclick="imgClicked(this)">
-            <div>
-                <input type="text">
-                <button onclick="checkAnswer(this, true)">ENTER</button>
-            </div>
+      <div id="simple" class="grid-item">
+        <h2>simple*</h2>
+        <img
+          src="images/simple.png"
+          data-to-copy="EASYCODE"
+          onclick="imgClicked(this)"
+        />
+        <div>
+          <input type="text" />
+          <button onclick="checkAnswer(this, true)">ENTER</button>
         </div>
-        <div id="invisible" class="grid-item">
-            <h2>invisible*</h2>
-            <img src="images/invisible.png" data-to-copy="hello" onclick="imgClicked(this)">
-            <div>
-                <input type="text">
-                <button onclick="checkAnswer(this, true)">ENTER</button>
-            </div>
+      </div>
+      <div id="invisible" class="grid-item">
+        <h2>invisible*</h2>
+        <img
+          src="images/invisible.png"
+          data-to-copy="hello"
+          onclick="imgClicked(this)"
+        />
+        <div>
+          <input type="text" />
+          <button onclick="checkAnswer(this, true)">ENTER</button>
         </div>
-        <div id="squish" class="grid-item">
-            <h2>squish*</h2>
-            <img src="images/squish.png">
-            <div>
-                <input type="text">
-                <button onclick="checkAnswer(this, true)">ENTER</button>
-            </div>
+      </div>
+      <div id="squish" class="grid-item">
+        <h2>squish*</h2>
+        <img src="images/squish.png" />
+        <div>
+          <input type="text" />
+          <button onclick="checkAnswer(this, true)">ENTER</button>
         </div>
+      </div>
     </div>
     <h2>MEDIUM</h2>
     <div id="medium" class="container">
-        <div id="a1z26cipher" class="grid-item">
-            <h2>A1Z26CIPHER*</h2>
-            <img src="images/a1z26cipher.png" data-to-copy="4 11 26 3 3 6 6 11 13 12 1 42 15" onclick="imgClicked(this)">
-            <div>
-                <input type="text">
-                <button onclick="checkAnswer(this, true)">ENTER</button>
-            </div>
+      <div id="a1z26cipher" class="grid-item">
+        <h2>A1Z26CIPHER*</h2>
+        <img
+          src="images/a1z26cipher.png"
+          data-to-copy="4 11 26 3 3 6 6 11 13 12 1 42 15"
+          onclick="imgClicked(this)"
+        />
+        <div>
+          <input type="text" />
+          <button onclick="checkAnswer(this, true)">ENTER</button>
         </div>
-        <div id="magic" class="grid-item">
-            <h2>magic*</h2>
-            <img src="images/magic.png" data-to-copy="6B 6F 6C 79&#10;49 57 41 44&#10;4E 45 53 1A&#10;4C 5A 49 50&#10;50 4D 4F 43 43 4D 4F 43&#10;43 57 53&#10;66 4C 61 43&#10;75 73 74 61 72 00 30 30&#10;D7 CD C6 9A&#10;52 61 72 21 1A 07 01 00" onclick="imgClicked(this)">
-            <div>
-                <input type="text">
-                <button onclick="checkAnswer(this, true)">ENTER</button>
-            </div>
+      </div>
+      <div id="magic" class="grid-item">
+        <h2>magic*</h2>
+        <img
+          src="images/magic.png"
+          data-to-copy="6B 6F 6C 79&#10;49 57 41 44&#10;4E 45 53 1A&#10;4C 5A 49 50&#10;50 4D 4F 43 43 4D 4F 43&#10;43 57 53&#10;66 4C 61 43&#10;75 73 74 61 72 00 30 30&#10;D7 CD C6 9A&#10;52 61 72 21 1A 07 01 00"
+          onclick="imgClicked(this)"
+        />
+        <div>
+          <input type="text" />
+          <button onclick="checkAnswer(this, true)">ENTER</button>
         </div>
-        <div id="multilingual" class="grid-item">
-            <h2>multilingual</h2>
-            <img src="images/multilingual.png">
-            <div>
-                <input type="text">
-                <button onclick="checkAnswer(this, false)">ENTER</button>
-            </div>
+      </div>
+      <div id="multilingual" class="grid-item">
+        <h2>multilingual</h2>
+        <img src="images/multilingual.png" />
+        <div>
+          <input type="text" />
+          <button onclick="checkAnswer(this, false)">ENTER</button>
         </div>
+      </div>
     </div>
     <h2>HARD</h2>
     <div id="hard" class="container">
-        <div id="directions" class="grid-item">
-            <h2>directions</h2>
-            <img src="images/directions.png">
-            <div>
-                <input type="text">
-                <button onclick="checkAnswer(this, false)">ENTER</button>
-            </div>
+      <div id="directions" class="grid-item">
+        <h2>directions</h2>
+        <img
+          src="images/directions.png"
+          data-to-copy="I II III IV V VI VII VIII IX X XI XII"
+          onclick="imgClicked(this)"
+        />
+        <div>
+          <input type="text" />
+          <button onclick="checkAnswer(this, false)">ENTER</button>
         </div>
-        <div id="record" class="grid-item">
-            <h2>record</h2>
-            <img src="images/record.png">
-            <div>
-                <input type="text">
-                <button onclick="checkAnswer(this, true)">ENTER</button>
-            </div>
+      </div>
+      <div id="record" class="grid-item">
+        <h2>record</h2>
+        <img
+          src="images/record.png"
+          data-to-copy="1"
+          onclick="imgClicked(this)"
+        />
+        <div>
+          <input type="text" />
+          <button onclick="checkAnswer(this, true)">ENTER</button>
         </div>
+      </div>
     </div>
-
-    <script>
-        function imgClicked(button) {
-            let toCopy = button.dataset.toCopy;
-
-            navigator.clipboard.writeText(toCopy);
-        }
-
-        let answerHashes = {}
-
-        async function getHashes() {
-            try {
-                const JSONdata = await fetch("answers.json");
-                answerHashes = await JSONdata.json();
-            } catch (err) {
-                console.error("error loading answers:", err)
-            }
-        }
-
-        async function superHash(input, salt, iterations) {
-            const encoder = new TextEncoder
-            let data = encoder.encode(input + salt)
-
-            console.time("hashing")
-            for (let i = 0; i < iterations; i++) {
-                data = await crypto.subtle.digest("SHA-256", data)
-            }
-            console.timeEnd("hashing")
-
-            const hash = Array.from(new Uint8Array(data))
-                .map(b => b.toString(16).padStart(2, "0"))
-                .join("")
-            
-            return hash
-        }
-
-        async function checkAnswer(button, lower) {
-            const puzzleId = button.closest(".grid-item").id
-            const input = button.parentElement.querySelector("input")
-            let answer = input.value.trim()
-            if (!answer) return
-            if (lower) answer = answer.toLowerCase()
-            
-            button.textContent = "..."
-
-            await new Promise(r => setTimeout(r, 500))
-
-            const answerHash = await superHash(answer, puzzleId, 250000)
-
-            button.textContent = "ENTER"
-            if (answerHash === answerHashes[puzzleId]) {
-                button.disabled = true
-                input.disabled = true
-            }
-        }
-
-        getHashes()
-    </script>
-</body>
+  </body>
 </html>

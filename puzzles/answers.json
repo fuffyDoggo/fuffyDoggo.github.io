@@ -1,13 +1,13 @@
 {
-    "---EASY---": "",
-    "simple": "c893fdb47db1f4634ab18190965c1ca8314296311263911de775d10d6c87f2d3",
-    "invisible": "e1e559f58991cf57df4abf092938e6b43268882044d8cb426384b425af4629ae",
-    "squish": "8688f3087e599aa0da07ed4e9fb0b1735bd572943183316ecf2778d64e261d7b",
-    "--MEDIUM--": "",
-    "a1z26cipher": "9e8284b0234fb3be27f9937c597f1ab64674a9db40de1ea7c0e780f68627687d",
-    "multilingual": "59c85b914a19227f69c4c9d922ef7b913950c725f02f485f17ad6400325dcc31",
-    "magic": "9247abf262a8b813cf7a4bf8ddf7d3cad9b63eee6a1060f9043edfd7a529cb76",
-    "---HARD---": "",
-    "directions": "fcc8cfa1f114353a4b7d00a15e478af3c8b7653f3d90827e16f73b8c0b704428",
-    "record": "cd3715ffdc0e5e255a55accb8ec49e13e25b4467969fe211cdce08e319d8903b"
+  "---EASY---": "",
+  "simple": "0e6caf3123f33847382f5f4a987485973bfb05eecd528eb8a2cd9f96c461ea30",
+  "invisible": "2a0e776486133971d25d2ed70845a94e51c4dc505934da134f323d0e878d7f33",
+  "squish": "62447b5865fcbcbf725794defc14c18ba92638aae83e7460fa3447cbf35e6884",
+  "--MEDIUM--": "",
+  "a1z26cipher": "1c9497d2b8fd18d3a23484da2172e837e9a8ea1bb6b3dba3c66c775cb0c0cb05",
+  "multilingual": "bd9ae5f64cac60b8a1dc002df963eac115e1c85e7b8f35ff935c92ac7ed0eb8e",
+  "magic": "2cf962d704ce614c398fcfc1c2d2154f8ad1c5577827baa84961fba49f999ba6",
+  "---HARD---": "",
+  "directions": "e995daca67228dea650f5b8fd0c690e09963edb27a22fb433d1cce25f984ab93",
+  "record": "7fe94bc55df5536abbc216da14d35dfc6fbae0cfafbc38a96a49e0cc9027eb0a"
 }
