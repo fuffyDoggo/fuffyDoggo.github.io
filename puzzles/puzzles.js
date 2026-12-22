@@ -55,7 +55,7 @@ async function checkAnswer(button, lower) {
 
   await new Promise((r) => setTimeout(r, 1000));
 
-  const answerHash = await superHash(answer, puzzleId, 1000_000);
+  const answerHash = await superHash(answer, puzzleId, 835_429);
 
   button.textContent = "ENTER";
   if (answerHash === answerHashes[puzzleId]) {

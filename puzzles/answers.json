@@ -1,13 +1,13 @@
 {
   "---EASY---": "",
-  "simple": "0e6caf3123f33847382f5f4a987485973bfb05eecd528eb8a2cd9f96c461ea30",
-  "invisible": "2a0e776486133971d25d2ed70845a94e51c4dc505934da134f323d0e878d7f33",
-  "squish": "62447b5865fcbcbf725794defc14c18ba92638aae83e7460fa3447cbf35e6884",
+  "simple": "19856546bfcda2be798ac3ea8672af78b3ebe08bd7526afe92748a0545019c56",
+  "invisible": "0dad6de6b0427a6b60f5f73cb3fb3013140fcc177f09ca8719f45c8eff70fce0",
+  "squish": "7f04213bf14fd165f79ff0ab3322a569483eb9fa08e3c8c5fd4d47970096e023",
   "--MEDIUM--": "",
-  "a1z26cipher": "1c9497d2b8fd18d3a23484da2172e837e9a8ea1bb6b3dba3c66c775cb0c0cb05",
-  "multilingual": "bd9ae5f64cac60b8a1dc002df963eac115e1c85e7b8f35ff935c92ac7ed0eb8e",
-  "magic": "2cf962d704ce614c398fcfc1c2d2154f8ad1c5577827baa84961fba49f999ba6",
+  "a1z26cipher": "776010e048b937f270dcd17f17eba4506f249e1dc310131d1cfb9c2edd1eb16f",
+  "multilingual": "9a3ebea1327fe04ec6188f03964dd4d244e5172dc4b9006ccfda4445e8fcaba7",
+  "magic": "b9ffaa6292ad671c1397563e2178fa42740eed5631936df5852d464b10b8540b",
   "---HARD---": "",
-  "directions": "e995daca67228dea650f5b8fd0c690e09963edb27a22fb433d1cce25f984ab93",
-  "record": "7fe94bc55df5536abbc216da14d35dfc6fbae0cfafbc38a96a49e0cc9027eb0a"
+  "directions": "92ef0ed01902bfb472612efea72be054bb0be76be66f84634f51ef879b76d3a5",
+  "record": "65188fb0287703569e0f30a3077296ee5dfc6e138d583e619e0aedce9555f445"
 }
